@@ -13,7 +13,7 @@ const server = createServer(async (q, r) => {
   try { const f = join(root, path === '/' ? 'index.html' : path); const d = await readFile(f); r.writeHead(200, { 'content-type': types[extname(f)] || 'text/plain' }).end(d); } catch { r.writeHead(404).end(); }
 }).listen(0);
 await new Promise((ok) => server.on('listening', ok));
-const base = `http://localhost:${server.address().port}/`;
+const base = process.env.BASE_URL || `http://localhost:${server.address().port}/`; // BASE_URL tests a live site
 
 const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
 let failed = 0;

@@ -20,13 +20,14 @@ npm start        # then open http://localhost:8080
 npm test         # music theory, file format and sound checks
 npm run e2e      # drives the app in Chromium and measures the audio (needs Playwright)
 npm run e2e -- turntables   # one scene
+BASE_URL=https://captaincoder.github.io/beatlab/ npm run e2e   # the live site
 ```
 
 There is no build step and there are no dependencies. Any static host works, but it must use HTTPS: browsers only allow the audio engine and the microphone on secure pages.
 
 ## Put it on an iPad
 
-Open the site in Safari, tap Share, then Add to Home Screen. This matters for more than looks: Safari can delete a website's saved data after seven days without a visit, and Home Screen apps are treated separately. Share favourite songs to Files as a backup.
+Open https://captaincoder.github.io/beatlab/ in Safari, tap Share, then Add to Home Screen. This matters for more than looks: Safari can delete a website's saved data after seven days without a visit, and Home Screen apps are treated separately. Share favourite songs to Files as a backup.
 
 ## How it fits together
 
